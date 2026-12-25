@@ -71,6 +71,7 @@ question_t  **load_questions(const char *path, int *count)
     question_t  **questions;
     question_t  *q;
     int         capacity;
+    int         n;
 
     fd = open(path, O_RDONLY);
     if (fd < 0) {
@@ -104,10 +105,9 @@ question_t  **load_questions(const char *path, int *count)
         q->opts[1] = tci_strdup(fields[2]);
         q->opts[2] = tci_strdup(fields[3]);
         q->opts[3] = tci_strdup(fields[4]);
-        q->answer  = fields[5] ? fields[5][0] - '0' : 0;
-        q->hint    = (fields[6] && fields[6][0])
-                     ? tci_strdup(fields[6])
-                     : NULL;
+        n          = count_fields(fields);
+        q->answer  = n > 5 ? fields[5][0] - '0' : 0;
+        q->hint    = n > 6 ? tci_strdup(fields[6]) : NULL;
         questions[(*count)++] = q;
         free_fields(fields);
     }

@@ -60,8 +60,6 @@ void    game_loop(question_t **questions, int count)
         for (i = 0; i < 4; i++)
             hidden[i] = 0;
         display_ladder(level, safe_level);
-        if (SAFE[level])
-            safe_level = level;     /* bank the floor prize for this level */
         tci_printf("Level %d — %s\n\n", level + 1, PRIZES[level]);
         display_question(q, hidden);
         tci_printf("[1] 50:50  [2] Phone  [3] Audience  "
@@ -84,6 +82,8 @@ void    game_loop(question_t **questions, int count)
         }
         if (c - 'A' == q->answer) {     /* 'A'-'A'=0, 'B'-'A'=1, 'C'-'A'=2, 'D'-'A'=3 */
             tci_printf("\nCorrect!\n");
+            if (SAFE[level])
+                safe_level = level;     /* passed a safe level: bank its prize */
             level++;
             if (level == LEVELS) {
                 display_win();

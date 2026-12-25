@@ -22,7 +22,7 @@ What does tci_strchr return if the target character is not found?|An empty strin
 In C, what is the difference between = and ==?|There is no difference|= compares, == assigns|= assigns, == compares|= is boolean, == is bitwise|2|The answer is C: = assigns a value, == compares values.
 What does git status show?|The full diff of all changes|Untracked, staged, and modified files|The commit history|Remote branches|1|The answer is B: untracked, staged, and modified files.
 Which C standard introduced bool, true, and false via stdbool.h?|ANSI C (C89)|C99|C11|C17|1|The answer is B: C99.
-What does the pipe || operator do in a shell?|Redirects stderr|Runs the right command if the left fails|Sends output to the next command's input|Runs commands in parallel|1|The answer is B: runs the right command if the left one fails.
+What does the pipe |||| operator do in a shell?|Redirects stderr|Runs the right command if the left fails|Sends output to the next command's input|Runs commands in parallel|1|The answer is B: runs the right command if the left one fails.
 What does tci_bzero do?|Copies n bytes|Finds a byte value|Zeros n bytes starting at a pointer|Allocates zeroed memory|2|The answer is C: zeros n bytes starting at a pointer.
 In the game, what does lifelines = 7 initialise?|The number of questions|The random seed|All three lifeline bits to 1|The safe level index|2|The answer is C: all three lifeline bits to 1 (binary 111).
 What is the purpose of tci_memmove over tci_memcpy?|It is faster|It handles overlapping source and destination|It zeroes the source after copying|It allocates a new buffer|1|The answer is B: it handles overlapping source and destination safely.
