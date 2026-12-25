@@ -7,15 +7,23 @@ ladder, three lifelines, fifteen questions, one million pounds.
 
 ## Follow my journey
 
-Clone this repo and copy `test.sh` into your working directory. Work through
-the chapter's implementation pages, building the game one layer at a time.
-When you reach the final page, run the tester:
+Clone this repo and start your practice directory with its copy of `libtci`:
 
 ```bash
+cd ~
 git clone https://github.com/thecodingidiot-com/g01a-the-quiz.git
-cp g01a-the-quiz/test.sh ~/g01a-practice/
+mkdir g01a-practice
+cp -r g01a-the-quiz/solution/libtci g01a-practice/
+```
+
+Work through the chapter's implementation pages, building the game one layer
+at a time. When you reach the final page, run the tester from your practice
+directory:
+
+```bash
 cd ~/g01a-practice
-bash test.sh
+cp libtci/libtci.a libtci/libtciutil.a .
+bash ~/g01a-the-quiz/test.sh
 ```
 
 ---
