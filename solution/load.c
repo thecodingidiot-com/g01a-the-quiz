@@ -9,7 +9,7 @@ static void encode_pipes(char *s)
     w = s;
     while (*r) {
         if (r[0] == '|' && r[1] == '|') {
-            *w++ = '\x01';  /* C0 control byte — cannot appear in valid UTF-8 text */
+            *w++ = '\x01';  /* C0 control byte — never part of a question */
             r += 2;
         } else {
             *w++ = *r++;

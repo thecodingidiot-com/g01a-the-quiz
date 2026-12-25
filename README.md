@@ -62,7 +62,7 @@ file used by the tester.
 
 ## What the tester checks
 
-Four test cases run sequentially:
+The game tests run in this order:
 
 1. **Full win** — correct answers to all 15 questions; expects the win screen.
 2. **Early loss** — wrong answer on question 3 (before the first safe level);
@@ -71,6 +71,11 @@ Four test cases run sequentially:
    correctly through to the win screen.
 4. **Walk away** — walks at question 11 after passing the £32,000 safe level;
    expects `£32,000` as the banked amount.
+5. **Safe levels** — a wrong answer at question 5 leaves `£0`, at question 7
+   `£1,000`.
+6. **Input** — a bare Enter is ignored, and the game stops when the input ends.
+7. **Bad files** — a file that is not a question file, and lines with too few
+   fields, are refused without a crash.
 
 The tester uses `fixtures/test-questions.txt` — 15 questions where option A is
 always correct, so results are deterministic regardless of shuffle order.

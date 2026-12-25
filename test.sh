@@ -167,7 +167,31 @@ run_tests() {
     check_contains "walk away at Q11 (banked £32,000)" \
         "$output" "You walk away with £32,000."
 
-    # test 5: a file that is not a question file must be refused, not crash.
+    # safe levels: a level counts once its question is answered
+    output=$(printf 'A\nA\nA\nA\nB\n' \
+        | "$GAME" "${FIXTURES}/test-questions.txt" 2>&1)
+    check_contains "wrong at Q5 leaves nothing" \
+        "$output" "You leave with £0."
+    output=$(printf 'A\nA\nA\nA\nA\nA\nB\n' \
+        | "$GAME" "${FIXTURES}/test-questions.txt" 2>&1)
+    check_contains "wrong at Q7 leaves the £1,000 safe level" \
+        "$output" "You leave with £1,000."
+
+    # a bare Enter must not eat the answers that follow it
+    output=$( { printf '\n'; printf 'A\n%.0s' {1..15}; } \
+        | timeout 5 "$GAME" "${FIXTURES}/test-questions.txt" 2>&1 | tail -c 2000)
+    check_contains "a bare Enter is ignored" \
+        "$output" "Congratulations"
+
+    # end of input (Ctrl-D, or a pipe running dry) must end the game
+    printf 'A\n' | timeout 5 "$GAME" "${FIXTURES}/test-questions.txt" >/dev/null 2>&1
+    if [[ $? -ge 124 ]]; then
+        fail "the game stops when input ends" "" ""
+    else
+        pass "the game stops when input ends"
+    fi
+
+    # bad files: a file that is not a question file must be refused, not crash.
     # This is a regression test. load_questions() used to ask "does this line
     # have five fields?" by testing fields[4] -- an index past the end of any
     # shorter array, so the answer was whatever heap memory happened to sit
