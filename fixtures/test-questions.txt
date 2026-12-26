@@ -12,4 +12,4 @@ Which id Software game released in 1993 popularised BSP trees for real-time rend
 What does fork() return in the child process on success?|0|The parent's PID|A negative number|1|0|The answer is A: 0.
 What flag tells gcc to include debugging symbols?|-g|-Wall|-O2|-std=c99|0|The answer is A: -g.
 On the 6502, how many cycles does INC $00 (zero-page increment) take?|5|2|3|4|0|The answer is A: 5 cycles.
-In C99, what is the behaviour when comparing two pointers to unrelated objects?|The behaviour is undefined|The result is zero|The result is implementation-defined|The compiler rejects it|0|The answer is A: undefined behaviour.
+In C99, what is the behaviour of p < q when p and q point to unrelated objects?|The behaviour is undefined|The result is zero|The result is implementation-defined|The compiler rejects it|0|The answer is A: undefined behaviour.

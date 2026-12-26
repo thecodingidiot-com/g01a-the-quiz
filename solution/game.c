@@ -6,8 +6,10 @@ static char read_input(void)
     char  flush;
 
     if (read(0, &c, 1) <= 0)
-        return ('\0');
-    read(0, &flush, 1);     /* consume the newline that follows the letter */
+        return ('\0');          /* no more input */
+    flush = c;
+    while (flush != '\n' && read(0, &flush, 1) > 0)
+        ;                       /* throw away the rest of the line */
     return (tci_toupper(c));
 }
 
@@ -67,6 +69,10 @@ void    game_loop(question_t **questions, int count)
         tci_printf("Your answer (A-D): ");
         while (1) {
             c = read_input();
+            if (c == '\0') {
+                free_questions(questions, count);
+                return;
+            }
             if (c == 'A' || c == 'B' || c == 'C' || c == 'D')
                 break;
             if (c == '1' || c == '2' || c == '3' || c == 'W') {
